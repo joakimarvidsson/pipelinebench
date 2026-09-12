@@ -166,13 +166,16 @@ them and use your own OS/container isolation if you need stronger boundaries.
 
 ## Launch Status
 
-PipelineBench v0.1.0 is ready for a first public GitHub launch:
+PipelineBench v0.1.0 is ready for a first public GitHub launch (recruiter + community showcase):
 
-- five bundled starter-failing tasks
+- five bundled starter-failing tasks (roadmap: grow to 10–15 in v0.2)
 - one maintainer reference solution validated in tests
 - local JSON result artifacts
 - Markdown and JSON leaderboard output
 - CI configured for Python 3.13 and 3.14
+- secrets scan clean (`gitleaks`); no cloud credentials required
+
+Launch notes: [docs/LAUNCH_CHECKLIST.md](docs/LAUNCH_CHECKLIST.md) · Show HN draft: [docs/SHOW_HN.md](docs/SHOW_HN.md)
 
 Suggested GitHub description:
 

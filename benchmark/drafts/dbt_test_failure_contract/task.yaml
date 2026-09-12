@@ -1,0 +1,17 @@
+id: dbt_test_failure_contract
+title: Dbt Test Failure Contract
+category: ingestion
+difficulty: easy
+skills:
+  - data-quality
+entrypoint: starter/pipeline.py
+expected_outputs:
+  - output/result.parquet
+time_budget_minutes: 20
+allowed_files:
+  - starter/**
+  - seed_data/**
+validation_command: python -m pytest tests
+scoring:
+  type: pytest
+  pass_threshold: 1.0

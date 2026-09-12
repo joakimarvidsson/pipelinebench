@@ -1,0 +1,17 @@
+id: null_filled_partition_keys
+title: Null Filled Partition Keys
+category: ingestion
+difficulty: easy
+skills:
+  - data-quality
+entrypoint: starter/pipeline.py
+expected_outputs:
+  - output/result.parquet
+time_budget_minutes: 20
+allowed_files:
+  - starter/**
+  - seed_data/**
+validation_command: python -m pytest tests
+scoring:
+  type: pytest
+  pass_threshold: 1.0
