@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import subprocess
 import time
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from pipelinebench.schema import TaskSpec, ValidationResult, utc_now_iso
 from pipelinebench.tasks import discover_tasks
@@ -52,6 +54,21 @@ def run_validation(task: TaskSpec, workspace: Path, command: str | None = None) 
     )
 
 
+def evaluate_submission(task: TaskSpec, submission: Path) -> ValidationResult:
+    """For split tasks, restore canonical tests and inject evaluator-only checks."""
+    if task.task_dir is None or not (task.task_dir / "evaluation").is_dir():
+        return run_validation(task, submission)
+
+    with TemporaryDirectory() as directory:
+        staged = prepare_workspace(task, Path(directory) / "attempt")
+        shutil.rmtree(staged / "starter")
+        shutil.copytree(submission / "starter", staged / "starter")
+        shutil.copytree(task.task_dir / "evaluation", staged / "tests" / "evaluation")
+        result = run_validation(task, staged)
+        result.workspace_path = str(submission.resolve())
+        return result
+
+
 def run_suite(workspace_root: Path, output_path: Path | None = None) -> list[ValidationResult]:
     """Prepare and validate every discovered task."""
 
@@ -68,7 +85,16 @@ def run_suite(workspace_root: Path, output_path: Path | None = None) -> list[Val
 def write_results(results: list[ValidationResult], output_path: Path) -> Path:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(
-        json.dumps([result.model_dump(mode="json") for result in results], indent=2) + "\n",
+        json.dumps(
+            [
+                result.model_dump(
+                    mode="json", exclude={"attempt"} if result.attempt is None else set()
+                )
+                for result in results
+            ],
+            indent=2,
+        )
+        + "\n",
         encoding="utf-8",
     )
     return output_path

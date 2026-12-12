@@ -1,24 +1,47 @@
 # PipelineBench
 
-**An open benchmark for evaluating AI agents on real-world data engineering failures.**
+**Can a coding agent repair a data pipeline when the next batch looks different?**
 
-**Can your AI agent fix a broken data pipeline?**
-
+[![CI](https://github.com/joakimarvidsson/pipelinebench/actions/workflows/ci.yml/badge.svg)](https://github.com/joakimarvidsson/pipelinebench/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.13%20%7C%203.14-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-PipelineBench is a local, reproducible benchmark and reference harness for testing whether AI
-coding agents can repair realistic data engineering and ML pipeline failures. It is benchmark-first,
-agent-agnostic, offline by default, and built around strong task tests with visible leaderboard
-output.
+Eight offline tasks cover ingestion, change data capture, SQL and ML. The three new
+tasks have a second set of inputs for evaluation. A patch can pass the visible
+example and still resurrect a deleted account or leak a future correction into training.
 
-> v0.1 is intentionally small: five broken pipelines, a clean CLI, local workspaces, JSON results,
-> and Markdown leaderboard output.
+[Terminal walkthrough](docs/demo.md) · [Protocol](docs/architecture.md) · [Historical runs](docs/baselines.md)
+
+```mermaid
+flowchart LR
+    T[Task pack] --> W[Clean workspace]
+    W --> A[Agent repair]
+    A --> E[Evaluate submission]
+    T -->|Additional cases for split tasks| E
+    E --> R[JSON results]
+    R --> L[Markdown leaderboard]
+```
+
+## What the extra tests catch
+
+| Submission | Pack | Public checks | Full evaluation |
+| --- | --- | ---: | ---: |
+| Broken starters | v0.2, all tasks | 0/8 | — |
+| Deliberately incomplete repairs | v0.2, three new tasks | 3/3 | 0/3 |
+| Reference repairs | v0.2, three new tasks | 3/3 | 3/3 |
+| Codex, one attempt each | v0.1 | 5/5 | — |
+| Cursor Agent, one attempt each | v0.1 | 5/5 | — |
+
+The first three rows test the harness. The last two are historical smoke runs with
+different tasks. These numbers cannot establish model rankings. Reproduce the split
+controls with `uv run pytest tests/test_split.py`.
 
 ## Quickstart
 
 ```bash
-uv sync
+git clone https://github.com/joakimarvidsson/pipelinebench.git
+cd pipelinebench
+uv sync --locked
 uv run pipelinebench --version
 uv run pipelinebench list-tasks
 uv run pipelinebench run-task broken_csv_ingestion --workspace .workspaces/broken_csv_ingestion
@@ -69,8 +92,7 @@ solution_notes.md
 ```bash
 uv run pipelinebench run-task broken_csv_ingestion --workspace .workspaces/broken_csv_ingestion
 uv run pipelinebench evaluate broken_csv_ingestion --submission .workspaces/broken_csv_ingestion
-uv run pipelinebench run-suite --workspace .workspaces/suite --output results/pipelinebench-results.json
-uv run pipelinebench leaderboard --results results/pipelinebench-results.json
+uv run pipelinebench leaderboard --results .workspaces/broken_csv_ingestion/.pipelinebench-result.json
 ```
 
 Do not report starter failures as successful benchmark results.
@@ -92,9 +114,25 @@ After an agent edits the workspace:
 uv run pipelinebench evaluate broken_csv_ingestion --submission .workspaces/broken_csv_ingestion
 ```
 
+For the three new tasks, `evaluate` copies only the submitted `starter/` into
+a fresh workspace with canonical examples and additional tests. These cases are
+public in the repository and excluded from the initial workspace. Give an agent
+only its workspace. The original five tasks still run the submission's tests
+in place, so review changes to their tests before reporting scores.
+
+Optionally pass `--metadata attempt.json` to attach a self-reported `attempt`
+object. Example (illustrative values):
+
+```json
+{"model":"example","agent_version":"example-1","retries":0,"elapsed_seconds":48,"cost_usd":0.15}
+```
+
+Omit unknown fields. The existing `duration_seconds` measures validation alone.
 The command writes `.pipelinebench-result.json` by default inside the submission workspace.
 
 ## Generate a Leaderboard
+
+This example measures the untouched starters. For repaired tasks, concatenate the JSON arrays from individual `evaluate` runs and pass the resulting array to `leaderboard`.
 
 ```bash
 uv run pipelinebench run-suite --workspace .workspaces/suite --output results/pipelinebench-results.json
@@ -112,7 +150,7 @@ and are not a formal hosted leaderboard.
 
 ## Supported agent workflows
 
-PipelineBench v0.1 does not automate proprietary tools. It prepares local workspaces that can be
+PipelineBench does not automate proprietary tools. It prepares local workspaces that can be
 opened manually in:
 
 - Claude Code
@@ -125,7 +163,7 @@ opened manually in:
 
 See [docs/agent-runners.md](docs/agent-runners.md).
 
-## Initial benchmark tasks
+## Benchmark tasks
 
 | Task | Category | Difficulty | Focus |
 | --- | --- | --- | --- |
@@ -134,6 +172,9 @@ See [docs/agent-runners.md](docs/agent-runners.md).
 | `cdc_dedup_scd1` | cdc | medium | CDC deduplication and SCD1 current state |
 | `feature_leakage_timeseries` | ml | medium | time-safe feature generation and validation split |
 | `duckdb_sql_regression` | sql | medium | DuckDB join cardinality and revenue reconciliation |
+| `late_arriving_cdc` | cdc | hard | replay across checkpoints and tombstones |
+| `point_in_time_features` | ml | hard | late revisions and feature availability |
+| `silent_unit_drift` | ingestion | hard | mixed amount units, precision and quarantine |
 
 ## CLI
 
@@ -160,50 +201,9 @@ See [docs/task-authoring.md](docs/task-authoring.md).
 
 ## Security / sandboxing note
 
-PipelineBench v0.1 is local and offline by default, but it is not a security sandbox. Validation
+PipelineBench is local and offline by default, but it is not a security sandbox. Validation
 commands execute on your machine in the selected workspace. Review third-party tasks before running
 them and use your own OS/container isolation if you need stronger boundaries.
-
-## Launch Status
-
-PipelineBench v0.1.0 is ready for a first public GitHub launch (recruiter + community showcase):
-
-- five bundled starter-failing tasks (roadmap: grow to 10–15 in v0.2)
-- one maintainer reference solution validated in tests
-- local JSON result artifacts
-- Markdown and JSON leaderboard output
-- CI configured for Python 3.13 and 3.14
-- secrets scan clean (`gitleaks`); no cloud credentials required
-
-Launch notes: [docs/LAUNCH_CHECKLIST.md](docs/LAUNCH_CHECKLIST.md) · Show HN draft: [docs/SHOW_HN.md](docs/SHOW_HN.md)
-
-Suggested GitHub description:
-
-> An open benchmark for evaluating AI agents on real-world data engineering and ML pipeline failures.
-
-Suggested topics:
-
-`ai-agents`, `benchmark`, `data-engineering`, `mlops`, `duckdb`, `polars`, `python`, `swe-bench`,
-`llm-evaluation`, `pipeline`
-
-## Roadmap
-
-Planned v0.2 directions:
-
-- dbt tasks
-- Spark tasks
-- Great Expectations tasks
-- Soda data quality tasks
-- MLflow tasks
-- Airflow/Dagster/Prefect DAG tasks
-- hidden test split support
-- public leaderboard GitHub Action
-- MCP server integration
-- FastAPI dashboard
-- local Qwen/Kimi/Ollama reference agent
-- synthetic enterprise warehouse tasks
-- Databricks-style medallion pipeline tasks
-- Python 3.15 official support after Python 3.15 final release and dependency validation
 
 ## License
 

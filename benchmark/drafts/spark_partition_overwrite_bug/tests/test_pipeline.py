@@ -1,2 +1,2 @@
 def test_pipeline_contract() -> None:
-    assert False, 'write task validation tests'
+    raise AssertionError('write task validation tests')

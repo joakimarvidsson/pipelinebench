@@ -17,7 +17,7 @@ def test_discovers_initial_tasks() -> None:
     tasks = discover_tasks()
     task_ids = [task.id for task in tasks]
 
-    assert len(tasks) == 5
+    assert len(tasks) == 8
     assert sorted(task_ids) == sorted(
         {
             "broken_csv_ingestion",
@@ -25,6 +25,9 @@ def test_discovers_initial_tasks() -> None:
             "cdc_dedup_scd1",
             "feature_leakage_timeseries",
             "duckdb_sql_regression",
+            "late_arriving_cdc",
+            "point_in_time_features",
+            "silent_unit_drift",
         }
     )
     assert len(task_ids) == len(set(task_ids))

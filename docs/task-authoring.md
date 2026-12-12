@@ -49,3 +49,17 @@ Good tasks have:
 - maintainer notes that explain the intended fix
 
 Do not include private data, secrets, external credentials, or required network access.
+
+## Split evaluation
+
+Use [late_arriving_cdc](../benchmark/tasks/late_arriving_cdc) as a template.
+Keep all submitted code under `starter/`. Put a small example in `seed_data/`
+and test it through the CLI in `tests/`. Add new tests under `evaluation/`
+using distinct module names and additional input cases. These run only during
+`evaluate`. Describe every rule in the public problem statement.
+
+Provide a correct `reference_solution/pipeline.py` and a plausible
+`incorrect_solution/pipeline.py` that passes the public example. Extend
+`tests/test_split.py` and the discovery assertion in `tests/test_harness.py`.
+Verify the starter fails, the incomplete repair fails only in full evaluation,
+and the reference succeeds. Run `uv run ruff check .` and `uv run pytest`.

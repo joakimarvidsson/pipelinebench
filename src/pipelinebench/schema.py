@@ -45,6 +45,17 @@ class TaskSpec(BaseModel):
         return values
 
 
+class Attempt(BaseModel):
+    """Optional, self-reported agent telemetry."""
+
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+    agent_version: str | None = None
+    model: str | None = None
+    retries: int | None = Field(default=None, ge=0)
+    cost_usd: float | None = Field(default=None, ge=0)
+    elapsed_seconds: float | None = Field(default=None, ge=0)
+
+
 class ValidationResult(BaseModel):
     """Serializable result for one validation command."""
 
@@ -63,6 +74,7 @@ class ValidationResult(BaseModel):
     workspace_path: str
     test_count: int | None = None
     error_summary: str = ""
+    attempt: Attempt | None = None
 
 
 class LeaderboardOutput(BaseModel):

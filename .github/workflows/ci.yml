@@ -8,6 +8,8 @@ on:
 jobs:
   test:
     name: Python ${{ matrix.python-version }}
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

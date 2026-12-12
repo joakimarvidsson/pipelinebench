@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Add three split-evaluation tasks for late CDC events, revised observations and mixed billing units.
+- Restore canonical fixtures at evaluation time for these tasks and verify positive and negative controls.
+- Support optional agent metadata on `evaluate` while retaining the original default JSON shape.
+- Fix draft validation lint failures and pin the CI interpreter to each matrix entry.
+
 ## 0.1.0 - 2026-06-10
 
 - Add the initial PipelineBench harness and CLI.

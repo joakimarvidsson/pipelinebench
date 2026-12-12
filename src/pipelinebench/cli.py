@@ -5,14 +5,15 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
+from pydantic import ValidationError
 from rich.console import Console
 from rich.table import Table
 
 from pipelinebench import __version__
 from pipelinebench.leaderboard import build_leaderboard, write_leaderboard
+from pipelinebench.runner import evaluate_submission, run_validation, write_results
 from pipelinebench.runner import run_suite as run_suite_impl
-from pipelinebench.runner import run_validation, write_results
-from pipelinebench.schema import ValidationResult
+from pipelinebench.schema import Attempt, ValidationResult
 from pipelinebench.tasks import TaskLoadError, discover_tasks, load_task
 from pipelinebench.workspace import prepare_workspace
 
@@ -90,11 +91,20 @@ def evaluate(
         Path | None,
         typer.Option("--output", "-o", help="Optional result JSON path."),
     ] = None,
+    metadata: Annotated[
+        Path | None,
+        typer.Option("--metadata", exists=True, dir_okay=False, help="Agent attempt JSON."),
+    ] = None,
 ) -> None:
     """Run validation against an existing submission workspace."""
 
     task = _load_task_or_exit(task_id)
-    result = run_validation(task=task, workspace=submission)
+    try:
+        attempt = Attempt.model_validate_json(metadata.read_bytes()) if metadata else None
+    except ValidationError as exc:
+        raise typer.BadParameter(str(exc), param_hint="--metadata") from exc
+    result = evaluate_submission(task, submission)
+    result.attempt = attempt
     output_path = output or submission / ".pipelinebench-result.json"
     write_results([result], output_path)
     _print_result(result, output_path)
@@ -171,7 +181,8 @@ def new_task(task_id: Annotated[str, typer.Argument(help="New task id.")]) -> No
         encoding="utf-8",
     )
     (target / "tests" / "test_pipeline.py").write_text(
-        "def test_pipeline_contract() -> None:\n    assert False, 'write task validation tests'\n",
+        "def test_pipeline_contract() -> None:\n"
+        "    raise AssertionError('write task validation tests')\n",
         encoding="utf-8",
     )
     (target / "task.yaml").write_text(

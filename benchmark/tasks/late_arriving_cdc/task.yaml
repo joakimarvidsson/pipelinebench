@@ -1,0 +1,13 @@
+id: late_arriving_cdc
+title: Replay late changes across checkpoints
+category: cdc
+difficulty: hard
+skills: [ordering, idempotency, tombstones]
+entrypoint: starter/pipeline.py
+expected_outputs: [output/result.json]
+time_budget_minutes: 40
+allowed_files: ["starter/**"]
+validation_command: python -m pytest tests
+scoring:
+  type: pytest
+  pass_threshold: 1.0
