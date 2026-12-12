@@ -1,6 +1,6 @@
 id: silent_unit_drift
 title: Reconcile mixed currency units during migration
-category: ingestion
+category: contracts
 difficulty: hard
 skills: [schema-drift, decimal, quarantine]
 entrypoint: starter/pipeline.py
@@ -11,3 +11,4 @@ validation_command: python -m pytest tests
 scoring:
   type: pytest
   pass_threshold: 1.0
+version: '1.0'

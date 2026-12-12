@@ -1,0 +1,14 @@
+id: key_collisions
+version: '1.0'
+title: Quarantine conflicting identity mappings
+category: quality
+difficulty: medium
+skills: [identity, normalization, quarantine]
+entrypoint: starter/pipeline.py
+expected_outputs: [output/result.json]
+time_budget_minutes: 30
+allowed_files: ["starter/**"]
+validation_command: python -m pytest tests
+scoring:
+  type: pytest
+  pass_threshold: 1.0

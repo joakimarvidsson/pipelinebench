@@ -17,8 +17,8 @@ def test_discovers_initial_tasks() -> None:
     tasks = discover_tasks()
     task_ids = [task.id for task in tasks]
 
-    assert len(tasks) == 8
-    assert sorted(task_ids) == sorted(
+    assert len(tasks) == 36
+    assert set(task_ids) >= set(
         {
             "broken_csv_ingestion",
             "schema_drift_parquet",

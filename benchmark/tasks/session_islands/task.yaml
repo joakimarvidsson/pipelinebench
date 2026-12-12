@@ -1,0 +1,14 @@
+id: session_islands
+version: '1.0'
+title: Sessionize overlapping machine uptime
+category: sql
+difficulty: hard
+skills: [duckdb, gaps-and-islands, windows]
+entrypoint: starter/pipeline.py
+expected_outputs: [output/result.json]
+time_budget_minutes: 40
+allowed_files: ["starter/**"]
+validation_command: python -m pytest tests
+scoring:
+  type: pytest
+  pass_threshold: 1.0

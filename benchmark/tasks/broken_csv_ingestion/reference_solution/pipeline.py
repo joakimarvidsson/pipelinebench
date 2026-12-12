@@ -45,7 +45,7 @@ def main() -> None:
     customers["email"] = customers["email"].fillna("")
 
     customers = (
-        customers.sort_values(["customer_id", "signup_date", "lifetime_value"], na_position="last")
+        customers.sort_values(["customer_id", "signup_date", "lifetime_value"], na_position="first")
         .drop_duplicates("customer_id", keep="last")
         .sort_values("customer_id")
         .reset_index(drop=True)

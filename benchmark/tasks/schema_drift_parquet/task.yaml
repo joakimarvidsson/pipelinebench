@@ -13,8 +13,8 @@ expected_outputs:
 time_budget_minutes: 30
 allowed_files:
   - starter/**
-  - seed_data/**
 validation_command: python -m pytest tests
 scoring:
   type: pytest
   pass_threshold: 1.0
+version: '1.0'

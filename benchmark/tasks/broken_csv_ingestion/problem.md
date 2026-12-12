@@ -15,3 +15,7 @@ Run:
 ```bash
 python -m pytest tests
 ```
+
+## Exact contract
+
+Read all customers_*.csv files in filename order. Normalize spaces and hyphens in column names to underscores. Invalid dates sort before valid dates. Resolve duplicates by latest signup date, then highest lifetime value (missing = zero), then last occurrence. Dates use US order when ambiguous. Fill missing email with an empty string.

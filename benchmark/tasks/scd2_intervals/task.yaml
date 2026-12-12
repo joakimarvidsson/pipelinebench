@@ -1,0 +1,14 @@
+id: scd2_intervals
+version: '1.0'
+title: Rebuild effective intervals after historical corrections
+category: cdc
+difficulty: hard
+skills: [scd2, corrections, intervals]
+entrypoint: starter/pipeline.py
+expected_outputs: [output/result.json]
+time_budget_minutes: 40
+allowed_files: ["starter/**"]
+validation_command: python -m pytest tests
+scoring:
+  type: pytest
+  pass_threshold: 1.0

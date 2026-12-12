@@ -11,3 +11,7 @@ Expected outputs:
 
 - `output/features.parquet`
 - `output/metrics.json`
+
+## Exact contract
+
+For each store, take the mean of up to three prior rows by date, null for the first. Assign the last three distinct dates globally to validation. Return rows sorted by date then store_id. Compute validation MAE using the rolling mean, skipping null predictions.

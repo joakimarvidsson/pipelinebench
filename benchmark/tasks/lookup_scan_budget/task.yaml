@@ -1,0 +1,14 @@
+id: lookup_scan_budget
+version: '1.0'
+title: Serve repeated SKU queries from one scan
+category: performance
+difficulty: medium
+skills: [streaming, indexing, scan-budget]
+entrypoint: starter/pipeline.py
+expected_outputs: [output/result.json]
+time_budget_minutes: 30
+allowed_files: ["starter/**"]
+validation_command: python -m pytest tests
+scoring:
+  type: pytest
+  pass_threshold: 1.0

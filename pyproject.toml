@@ -1,6 +1,6 @@
 [project]
 name = "pipelinebench"
-version = "0.2.0"
+version = "0.3.0"
 description = "An open benchmark for evaluating AI agents on real-world data engineering failures."
 readme = "README.md"
 requires-python = ">=3.13,<3.15"

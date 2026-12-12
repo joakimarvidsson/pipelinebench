@@ -1,0 +1,14 @@
+id: retry_budget
+version: '1.0'
+title: Respect terminal task outcomes
+category: orchestration
+difficulty: easy
+skills: [retries, terminal-state]
+entrypoint: starter/pipeline.py
+expected_outputs: [output/result.json]
+time_budget_minutes: 20
+allowed_files: ["starter/**"]
+validation_command: python -m pytest tests
+scoring:
+  type: pytest
+  pass_threshold: 1.0

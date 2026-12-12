@@ -22,6 +22,7 @@ class TaskSpec(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
+    version: str = "1.0"
     id: str = Field(pattern=r"^[a-z0-9][a-z0-9_]*$")
     title: str = Field(min_length=3)
     category: str = Field(min_length=2)
@@ -49,6 +50,10 @@ class Attempt(BaseModel):
     """Optional, self-reported agent telemetry."""
 
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+    prompt: str | None = None
+    tools: list[str] | None = None
+    tokens: int | None = Field(default=None, ge=0)
+    peak_memory_mb: float | None = Field(default=None, ge=0)
     agent_version: str | None = None
     model: str | None = None
     retries: int | None = Field(default=None, ge=0)

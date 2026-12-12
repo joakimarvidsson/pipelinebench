@@ -1,0 +1,17 @@
+{
+  "current": 1,
+  "required": [
+    "a",
+    "b"
+  ],
+  "events": [
+    [
+      2,
+      "a"
+    ],
+    [
+      2,
+      null
+    ]
+  ]
+}

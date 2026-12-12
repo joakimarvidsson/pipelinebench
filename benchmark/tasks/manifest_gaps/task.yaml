@@ -1,0 +1,14 @@
+id: manifest_gaps
+version: '1.0'
+title: Detect missing and empty partitions
+category: quality
+difficulty: easy
+skills: [manifest, completeness]
+entrypoint: starter/pipeline.py
+expected_outputs: [output/result.json]
+time_budget_minutes: 20
+allowed_files: ["starter/**"]
+validation_command: python -m pytest tests
+scoring:
+  type: pytest
+  pass_threshold: 1.0

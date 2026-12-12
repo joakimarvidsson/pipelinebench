@@ -10,3 +10,7 @@ a stable schema.
 The downstream contract expects `account_id`, `balance`, `is_active`, `opened_at`, and
 `account_tier`. New nullable fields should be preserved when they are part of that contract rather
 than dropped because an earlier partition did not contain them.
+
+## Exact contract
+
+Read all accounts_day_*.parquet files. Use integer identifiers, float balances, boolean activity flags, datetime opening dates and unknown for missing tiers. Sort by account_id.

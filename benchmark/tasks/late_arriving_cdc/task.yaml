@@ -11,3 +11,4 @@ validation_command: python -m pytest tests
 scoring:
   type: pytest
   pass_threshold: 1.0
+version: '1.0'

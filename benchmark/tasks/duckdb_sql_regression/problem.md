@@ -8,3 +8,7 @@ revenue.
 
 Orders without attribution should remain in the output with a null channel. Multi-touch attribution
 rows must be reduced to one selected channel before joining to revenue.
+
+## Exact contract
+
+Choose highest priority, then latest touch_ts, then alphabetically first channel. Preserve the starter output column order and sort by order_id.

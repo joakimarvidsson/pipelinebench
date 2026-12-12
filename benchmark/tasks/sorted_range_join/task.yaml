@@ -1,0 +1,14 @@
+id: sorted_range_join
+version: '1.0'
+title: Merge sorted audit ranges without rescanning events
+category: performance
+difficulty: hard
+skills: [merge-join, lazy-iteration, streaming]
+entrypoint: starter/pipeline.py
+expected_outputs: [output/result.json]
+time_budget_minutes: 40
+allowed_files: ["starter/**"]
+validation_command: python -m pytest tests
+scoring:
+  type: pytest
+  pass_threshold: 1.0

@@ -1,0 +1,8 @@
+{
+  "max_attempts": 2,
+  "log": [
+    "transient",
+    "transient",
+    "ok"
+  ]
+}

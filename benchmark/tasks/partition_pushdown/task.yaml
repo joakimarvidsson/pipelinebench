@@ -1,0 +1,14 @@
+id: partition_pushdown
+version: '1.0'
+title: Prune nonmatching parquet page reads
+category: performance
+difficulty: hard
+skills: [predicate-pushdown, pruning, io-budget]
+entrypoint: starter/pipeline.py
+expected_outputs: [output/result.json]
+time_budget_minutes: 40
+allowed_files: ["starter/**"]
+validation_command: python -m pytest tests
+scoring:
+  type: pytest
+  pass_threshold: 1.0

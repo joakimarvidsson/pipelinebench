@@ -33,9 +33,10 @@ def test_features_are_time_safe_and_shape_is_stable() -> None:
         "date",
     ].dt.strftime("%Y-%m-%d")
     assert validation_dates.tolist() == ["2024-01-08", "2024-01-09", "2024-01-10"]
-    assert features.loc[features["split"] == "train", "date"].max() < features.loc[
-        features["split"] == "validation", "date"
-    ].min()
+    assert (
+        features.loc[features["split"] == "train", "date"].max()
+        < features.loc[features["split"] == "validation", "date"].min()
+    )
 
 
 def test_metrics_are_deterministic_and_not_perfect() -> None:
