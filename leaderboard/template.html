@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PipelineBench · Matched repair pilot</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:5vw 4vw;background:#f7f8f6;color:#142e35;font:17px/1.55 system-ui}a{color:#00645f}header,footer{display:flex;gap:1em;flex-wrap:wrap;align-items:center;border-block:1px solid #a4b6b2;padding:1em 0}header b{margin-right:auto}h1{font-size:clamp(34px,5.6vw,64px);letter-spacing:-.055em;line-height:1.05;margin:1em 0 .3em}p{max-width:70ch}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:1rem;margin:2rem 0}article{background:#103b40;color:white;padding:1.4rem;border-radius:10px}strong{display:block;font-size:2.4rem;color:#abefda}small{display:block}label{display:inline-grid;margin:0 10px 12px 0;font-size:.85rem}select{font:inherit;padding:.55em;color:inherit;background:white;border:1px solid #839893;border-radius:4px}table{border-collapse:collapse;width:100%;font-size:.9rem;text-align:left}td,th{border-bottom:1px solid #ccd6d3;padding:.75em .5em}td:first-child{font-family:monospace}div{overflow:auto}footer{margin-top:2rem}caption{text-align:left;padding:1em 0;font-weight:bold}a:focus-visible,select:focus-visible{outline:3px solid #be5700}
+</style>
+<header><b>PipelineBench / 0.3.0</b><a href="https://github.com/joakimarvidsson/pipelinebench">Source</a><a href="https://github.com/joakimarvidsson/pipelinebench/blob/main/docs/pilot.md">Research report</a></header>
+<main><h1>Did the repair hold up?</h1>
+<p>Two coding tools received the same twelve tasks. Each returned one repair before the evaluator introduced new inputs. This small pilot measures first attempts only. No retry results are available.</p>
+<small id="date"></small><section id="summary" aria-live="polite"></section>
+<form id="filters"></form><div><table><caption>Attempts and generation time</caption><thead><tr><th>Task</th><th>Tool</th><th>Examples</th><th>Full checks</th><th>Seconds</th></tr></thead><tbody id="body"></tbody></table></div>
+<p>Full checks include the examples, published extensions and unpublished cases. Intervals use the Wilson method. Filters condition on the selected rows and may break pairing. Timing includes CLI startup. Each tool uses its own default configuration.</p></main>
+<footer>Download <a href="results.json">JSON</a><a href="results.csv">CSV</a><a href="summary.md">Paired summary</a></footer>
+<script>
+const rows=DATA_HERE;
+const el=id=>document.getElementById(id), add=(parent,tag,text)=>{const item=document.createElement(tag);item.textContent=text;parent.append(item);return item};
+el('date').textContent='Independent evaluation · '+rows[0].at.slice(0,10)+' UTC · Pack '+rows[0].pack_digest.slice(0,12);
+rows.forEach(r=>r.outcome=r.passed?'Passed':r.visible?'Additional check failed':r.failure||'Example failed');
+const filters=['category','difficulty','outcome'].map(k=>{const l=add(el('filters'),'label',k.toUpperCase()),s=add(l,'select','');s.name=k;for(const v of ['All',...new Set(rows.map(r=>r[k]))])s.add(new Option(v));s.onchange=draw;return s});
+function draw(){
+ const data=rows.filter(r=>filters.every(s=>s.value==='All'||s.value===r[s.name]));
+ el('body').replaceChildren();el('summary').replaceChildren();
+ for(const name of ['Claude','Codex']){
+ const list=data.filter(r=>r.agent===name),n=list.length,k=list.filter(r=>r.passed).length,box=add(el('summary'),'article',name);
+ if(!n){add(box,'strong','No matches');continue}
+ const p=k/n,z=1.96,c=(p+z*z/(2*n))/(1+z*z/n),h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/(1+z*z/n),t=list.map(r=>r.elapsed_seconds).sort((a,b)=>a-b);
+ add(box,'strong',k+' / '+n+' passed');add(box,'small','95% interval '+Math.max(0,(c-h)*100).toFixed(1)+'–'+((c+h)*100).toFixed(1)+'%');
+ add(box,'small','Median '+((t[Math.floor(n/2)]+t[Math.floor((n-1)/2)])/2).toFixed(1)+' s · p95 '+t[Math.ceil(.95*n)-1].toFixed(1)+' s');
+ }
+ for(const r of data.sort((a,b)=>a.task.localeCompare(b.task))){const tr=add(el('body'),'tr','');for(const v of [r.task,r.agent,r.visible?'Pass':'Fail',r.passed?'Pass':'Fail',r.elapsed_seconds.toFixed(1)])add(tr,'td',v)}
+}draw()
+</script></html>

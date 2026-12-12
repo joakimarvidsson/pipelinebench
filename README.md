@@ -10,6 +10,8 @@
 
 [Terminal walkthrough](docs/demo.md) · [Protocol](docs/architecture.md) · [Agent runs](docs/baselines.md)
 
+[Matched pilot and limitations](docs/pilot.md) · [Interactive leaderboard](https://joakimarvidsson.github.io/pipelinebench/)
+
 ```mermaid
 flowchart LR
     T[Task pack] --> W[Clean workspace]

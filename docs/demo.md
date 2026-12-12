@@ -1,6 +1,6 @@
-# Terminal walkthrough
+# Terminal walkthrough · historical v0.2 transcript
 
-Replay this from a synced checkout. The workspace path is disposable. Each
+For v0.3, first run `uv sync --locked`, `docker build -t pipelinebench:0.3 .` and `uv run pipelinebench doctor`. Evaluation now runs in Docker. The workspace path is disposable. Each
 `run-task` replaces it. Output below is abbreviated from a local run.
 
 ```console
