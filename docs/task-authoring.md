@@ -14,6 +14,9 @@ task.yaml
 seed_data/
 starter/
 tests/
+evaluation/
+reference_solution/
+incorrect_solution/
 solution_notes.md
 ```
 

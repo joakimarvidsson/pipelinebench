@@ -1,6 +1,6 @@
 # Agent Runners
 
-PipelineBench v0.1 is agent-agnostic. It prepares local workspaces and leaves agent operation to the
+PipelineBench v0.3 is agent-agnostic. It prepares local workspaces and leaves agent operation to the
 user.
 
 ## Standard workflow

@@ -37,7 +37,7 @@ def test_attempt_metadata(tmp_path):
     name = "late_arriving_cdc"
     workspace = prepare_workspace(load_task(name), tmp_path / name)
     metadata = tmp_path / "metadata.json"
-    args = ["evaluate", name, "-s", str(workspace), "--metadata", str(metadata)]
+    args = ["evaluate", "--trusted-local", name, "-s", str(workspace), "--metadata", str(metadata)]
     metadata.write_text('{"retries":-1}')
     assert CliRunner().invoke(app, args).exit_code == 2
     metadata.write_text('{"retries":0,"cost_usd":0,"model":"example","agent_version":"test"}')

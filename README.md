@@ -6,9 +6,7 @@
 [![Python](https://img.shields.io/badge/python-3.13%20%7C%203.14-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Eight offline tasks cover ingestion, change data capture, SQL and ML. The three new
-tasks have a second set of inputs for evaluation. A patch can pass the visible
-example and still resurrect a deleted account or leak a future correction into training.
+36 tasks across eight categories test whether repairs survive new inputs. Each task ships with a broken pipeline, a plausible incomplete repair, a reference solution and additional checks. A patch can pass the visible example and still resurrect deleted accounts or leak future corrections into training.
 
 [Terminal walkthrough](docs/demo.md) · [Protocol](docs/architecture.md) · [Agent runs](docs/baselines.md)
 
@@ -42,6 +40,9 @@ controls with `uv run pytest tests/test_split.py`.
 git clone https://github.com/joakimarvidsson/pipelinebench.git
 cd pipelinebench
 uv sync --locked
+docker build -t pipelinebench:0.3 .
+uv run pipelinebench doctor
+uv run pipelinebench validate-tasks
 uv run pipelinebench --version
 uv run pipelinebench list-tasks
 uv run pipelinebench run-task broken_csv_ingestion --workspace .workspaces/broken_csv_ingestion
@@ -75,6 +76,9 @@ task.yaml
 seed_data/
 starter/
 tests/
+evaluation/
+reference_solution/
+incorrect_solution/
 solution_notes.md
 ```
 
@@ -114,11 +118,7 @@ After an agent edits the workspace:
 uv run pipelinebench evaluate broken_csv_ingestion --submission .workspaces/broken_csv_ingestion
 ```
 
-For the three new tasks, `evaluate` copies only the submitted `starter/` into
-a fresh workspace with canonical examples and additional tests. These cases are
-public in the repository and excluded from the initial workspace. Give an agent
-only its workspace. The original five tasks still run the submission's tests
-in place, so review changes to their tests before reporting scores.
+The default evaluator takes only a regular `starter/pipeline.py` file, restores canonical inputs and tests and runs them in Docker. Keep the full checkout outside the agent workspace. See the [protocol](docs/architecture.md) for paired evaluations with an unpublished pack.
 
 Optionally pass `--metadata attempt.json` to attach a self-reported `attempt`
 object. Example (illustrative values):
@@ -167,14 +167,42 @@ See [docs/agent-runners.md](docs/agent-runners.md).
 
 | Task | Category | Difficulty | Focus |
 | --- | --- | --- | --- |
-| `broken_csv_ingestion` | ingestion | easy | messy CSV normalization and Parquet output |
-| `schema_drift_parquet` | ingestion | medium | schema evolution and stable output contracts |
-| `cdc_dedup_scd1` | cdc | medium | CDC deduplication and SCD1 current state |
-| `feature_leakage_timeseries` | ml | medium | time-safe feature generation and validation split |
-| `duckdb_sql_regression` | sql | medium | DuckDB join cardinality and revenue reconciliation |
-| `late_arriving_cdc` | cdc | hard | replay across checkpoints and tombstones |
-| `point_in_time_features` | ml | hard | late revisions and feature availability |
-| `silent_unit_drift` | ingestion | hard | mixed amount units, precision and quarantine |
+| [`allocation_cents`](benchmark/tasks/allocation_cents/problem.md) | quality | hard | Reconcile discount allocations to the cent |
+| [`atomic_snapshot`](benchmark/tasks/atomic_snapshot/problem.md) | orchestration | medium | Publish only complete sealed snapshots |
+| [`bounded_top_k`](benchmark/tasks/bounded_top_k/problem.md) | performance | medium | Rank a stream with bounded auxiliary storage |
+| [`broken_csv_ingestion`](benchmark/tasks/broken_csv_ingestion/problem.md) | ingestion | easy | Broken CSV ingestion |
+| [`business_day_offsets`](benchmark/tasks/business_day_offsets/problem.md) | contracts | easy | Bucket transactions by a local trading day |
+| [`cdc_dedup_scd1`](benchmark/tasks/cdc_dedup_scd1/problem.md) | cdc | medium | CDC deduplication for SCD1 current state |
+| [`daily_balance_peers`](benchmark/tasks/daily_balance_peers/problem.md) | sql | medium | Close account balances once per trading day |
+| [`dependency_waves`](benchmark/tasks/dependency_waves/problem.md) | orchestration | medium | Schedule independent jobs and identify blocked jobs |
+| [`duckdb_sql_regression`](benchmark/tasks/duckdb_sql_regression/problem.md) | sql | medium | DuckDB SQL revenue regression |
+| [`effective_aliases`](benchmark/tasks/effective_aliases/problem.md) | contracts | medium | Resolve historical instrument codes |
+| [`feature_leakage_timeseries`](benchmark/tasks/feature_leakage_timeseries/problem.md) | ml | medium | Time-series feature leakage |
+| [`fenced_writers`](benchmark/tasks/fenced_writers/problem.md) | orchestration | hard | Reject stale writers after lease takeover |
+| [`flatten_shipments`](benchmark/tasks/flatten_shipments/problem.md) | ingestion | medium | Normalize absent and nested shipment items |
+| [`key_collisions`](benchmark/tasks/key_collisions/problem.md) | quality | medium | Quarantine conflicting identity mappings |
+| [`late_arriving_cdc`](benchmark/tasks/late_arriving_cdc/problem.md) | cdc | hard | Replay late changes across checkpoints |
+| [`ledger_reconciliation`](benchmark/tasks/ledger_reconciliation/problem.md) | quality | medium | Balance journal batches per currency |
+| [`lookup_scan_budget`](benchmark/tasks/lookup_scan_budget/problem.md) | performance | medium | Serve repeated SKU queries from one scan |
+| [`manifest_gaps`](benchmark/tasks/manifest_gaps/problem.md) | quality | easy | Detect missing and empty partitions |
+| [`null_sensor_codes`](benchmark/tasks/null_sensor_codes/problem.md) | ingestion | easy | Preserve zero readings from sensors |
+| [`nullable_invoice_totals`](benchmark/tasks/nullable_invoice_totals/problem.md) | sql | easy | Retain invoices awaiting a first payment |
+| [`offset_watermark`](benchmark/tasks/offset_watermark/problem.md) | cdc | hard | Commit only contiguous source offsets |
+| [`ordered_target_means`](benchmark/tasks/ordered_target_means/problem.md) | ml | hard | Build strictly historical target encodings |
+| [`partition_pushdown`](benchmark/tasks/partition_pushdown/problem.md) | performance | hard | Prune nonmatching parquet page reads |
+| [`partner_identifiers`](benchmark/tasks/partner_identifiers/problem.md) | contracts | easy | Preserve opaque partner account identifiers |
+| [`patch_stream`](benchmark/tasks/patch_stream/problem.md) | cdc | medium | Merge sparse changes without losing unchanged fields |
+| [`point_in_time_features`](benchmark/tasks/point_in_time_features/problem.md) | ml | hard | Reconstruct features as known at prediction time |
+| [`purged_panel_folds`](benchmark/tasks/purged_panel_folds/problem.md) | ml | hard | Purge immature targets and overlapping labels |
+| [`quoted_supplier_rows`](benchmark/tasks/quoted_supplier_rows/problem.md) | ingestion | easy | Recover quoted supplier fields |
+| [`retention_denominator`](benchmark/tasks/retention_denominator/problem.md) | sql | medium | Measure next-period retention by signup cohort |
+| [`retry_budget`](benchmark/tasks/retry_budget/problem.md) | orchestration | easy | Respect terminal task outcomes |
+| [`scd2_intervals`](benchmark/tasks/scd2_intervals/problem.md) | cdc | hard | Rebuild effective intervals after historical corrections |
+| [`schema_drift_parquet`](benchmark/tasks/schema_drift_parquet/problem.md) | ingestion | medium | Schema drift in Parquet ingestion |
+| [`session_islands`](benchmark/tasks/session_islands/problem.md) | sql | hard | Sessionize overlapping machine uptime |
+| [`silent_unit_drift`](benchmark/tasks/silent_unit_drift/problem.md) | contracts | hard | Reconcile mixed currency units during migration |
+| [`sorted_range_join`](benchmark/tasks/sorted_range_join/problem.md) | performance | hard | Merge sorted audit ranges without rescanning events |
+| [`training_imputer`](benchmark/tasks/training_imputer/problem.md) | ml | medium | Fit a missing-value imputer on training rows |
 
 ## CLI
 
@@ -201,9 +229,7 @@ See [docs/task-authoring.md](docs/task-authoring.md).
 
 ## Security / sandboxing note
 
-PipelineBench is local and offline by default, but it is not a security sandbox. Validation
-commands execute on your machine in the selected workspace. Review third-party tasks before running
-them and use your own OS/container isolation if you need stronger boundaries.
+Use only trusted task packs. The starter commands run repository code locally. The Docker evaluator limits submitted code but does not prevent it from inspecting fixtures inside the test process. Never place secrets in tests. Use `--trusted-local` only on code you have reviewed. See [execution boundaries](docs/architecture.md).
 
 ## License
 

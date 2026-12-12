@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Expand to 36 tasks with a second test set and negative controls for each.
+- Evaluate submitted Python in a bounded Docker container by default. Build the image before upgrading.
+- Add batch scoring, optional external cases, matched comparisons and Wilson intervals.
+
 ## 0.2.0
 
 - Add three split-evaluation tasks for late CDC events, revised observations and mixed billing units.

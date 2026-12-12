@@ -9,7 +9,8 @@ from pydantic import ValidationError
 from rich.console import Console
 from rich.table import Table
 
-from pipelinebench import __version__
+from pipelinebench import __version__, study
+from pipelinebench.isolation import isolated
 from pipelinebench.leaderboard import build_leaderboard, write_leaderboard
 from pipelinebench.runner import evaluate_submission, run_validation, write_results
 from pipelinebench.runner import run_suite as run_suite_impl
@@ -23,6 +24,14 @@ app = typer.Typer(
     no_args_is_help=True,
 )
 console = Console()
+for operation in (
+    study.doctor,
+    study.validate_tasks,
+    study.evaluate_suite,
+    study.report,
+    study.compare,
+):
+    app.command()(operation)
 
 
 def _version_callback(value: bool) -> None:
@@ -91,6 +100,7 @@ def evaluate(
         Path | None,
         typer.Option("--output", "-o", help="Optional result JSON path."),
     ] = None,
+    trusted_local: bool = False,
     metadata: Annotated[
         Path | None,
         typer.Option("--metadata", exists=True, dir_okay=False, help="Agent attempt JSON."),
@@ -103,9 +113,11 @@ def evaluate(
         attempt = Attempt.model_validate_json(metadata.read_bytes()) if metadata else None
     except ValidationError as exc:
         raise typer.BadParameter(str(exc), param_hint="--metadata") from exc
-    result = evaluate_submission(task, submission)
+    result = evaluate_submission(task, submission) if trusted_local else isolated(task, submission)
     result.attempt = attempt
     output_path = output or submission / ".pipelinebench-result.json"
+    if output_path.is_symlink() or (output_path.exists() and output_path.stat().st_nlink != 1):
+        raise typer.BadParameter("Refusing linked output")
     write_results([result], output_path)
     _print_result(result, output_path)
 
