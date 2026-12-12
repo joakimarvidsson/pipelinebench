@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import yaml
@@ -14,6 +15,17 @@ class TaskLoadError(ValueError):
     """Raised when a task cannot be loaded or validated."""
 
 
+def task_path(task_id: str, tasks_dir: Path) -> Path:
+    target = tasks_dir / task_id
+    if (
+        not re.fullmatch(r"[a-z0-9][a-z0-9_]*", task_id)
+        or target.is_symlink()
+        or (target / "task.yaml").is_symlink()
+    ):
+        raise TaskLoadError("Expected a direct task directory with a lowercase slug")
+    return target
+
+
 def discover_tasks(tasks_dir: Path = DEFAULT_TASKS_DIR) -> list[TaskSpec]:
     """Discover benchmark tasks from a benchmark/tasks directory."""
 
@@ -22,14 +34,14 @@ def discover_tasks(tasks_dir: Path = DEFAULT_TASKS_DIR) -> list[TaskSpec]:
 
     tasks: list[TaskSpec] = []
     for task_yaml in sorted(tasks_dir.glob("*/task.yaml")):
-        tasks.append(load_task_from_path(task_yaml))
+        tasks.append(load_task(task_yaml.parent.name, tasks_dir))
     return tasks
 
 
 def load_task(task_id: str, tasks_dir: Path = DEFAULT_TASKS_DIR) -> TaskSpec:
     """Load one task by id."""
 
-    task_yaml = tasks_dir / task_id / "task.yaml"
+    task_yaml = task_path(task_id, tasks_dir) / "task.yaml"
     if not task_yaml.exists():
         msg = f"Task '{task_id}' was not found under {tasks_dir}"
         raise TaskLoadError(msg)

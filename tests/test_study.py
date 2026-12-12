@@ -62,3 +62,28 @@ def test_constraints():
 """)
     assert execute(tmp_path) == 0
     assert not (tmp_path / "output/ok").exists()
+
+
+def test_preserves_existing_paths(tmp_path):
+    from pipelinebench.workspace import prepare_workspace
+
+    task = load_task("late_arriving_cdc")
+    project = tmp_path / "project"
+    project.mkdir()
+    original = project / "important.txt"
+    original.write_text("preserve")
+    link = tmp_path / "redirect"
+    link.symlink_to(project, target_is_directory=True)
+    for path in (project, link):
+        with pytest.raises(FileExistsError):
+            prepare_workspace(task, path)
+        assert original.read_text() == "preserve"
+
+
+def test_task_names_are_local(tmp_path):
+    from pipelinebench.tasks import TaskLoadError, task_path
+
+    (tmp_path / "alias").symlink_to(tmp_path, target_is_directory=True)
+    for name in ("../other", "alias", "nested/task", "/tmp"):
+        with pytest.raises(TaskLoadError):
+            task_path(name, tmp_path)

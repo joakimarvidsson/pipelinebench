@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Refuse nonempty or linked workspaces. Match prompt and trial metadata in paired comparisons.
+
 ## 0.3.0
 
 - Expand to 36 tasks with a second test set and negative controls for each.

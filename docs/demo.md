@@ -1,7 +1,6 @@
 # Terminal walkthrough · historical v0.2 transcript
 
-For v0.3, first run `uv sync --locked`, `docker build -t pipelinebench:0.3 .` and `uv run pipelinebench doctor`. Evaluation now runs in Docker. The workspace path is disposable. Each
-`run-task` replaces it. Output below is abbreviated from a local run.
+For v0.3, first run `uv sync --locked`, `docker build -t pipelinebench:0.3 .` and `uv run pipelinebench doctor`. Evaluation now runs in Docker. Use a fresh workspace for each run. Since v0.3.1 nonempty paths are refused. Output below is abbreviated from a local run.
 
 ```console
 $ uv run pipelinebench run-task late_arriving_cdc -w .workspaces/cdc

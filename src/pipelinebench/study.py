@@ -112,10 +112,20 @@ def compare(left: Path, right: Path):
     def panel(path):
         rows = json.loads(path.read_text())
         data = {
-            (r["task"], r["task_version"], r["commit"], r["mode"], r["pack_digest"]): r["passed"]
+            (
+                r["task"],
+                r["task_version"],
+                r["commit"],
+                r["mode"],
+                r["pack_digest"],
+                r.get("prompt"),
+                tuple(sorted(r.get("tools") or [])),
+                r.get("retries"),
+                r.get("budget_seconds"),
+            ): r["passed"]
             for r in rows
         }
-        if not data or len(data) != len(rows):
+        if not data or len({r["task"] for r in rows}) != len(rows):
             raise typer.BadParameter("Expected one attempt per task")
         return data
 

@@ -15,7 +15,7 @@ from pipelinebench.leaderboard import build_leaderboard, write_leaderboard
 from pipelinebench.runner import evaluate_submission, run_validation, write_results
 from pipelinebench.runner import run_suite as run_suite_impl
 from pipelinebench.schema import Attempt, ValidationResult
-from pipelinebench.tasks import TaskLoadError, discover_tasks, load_task
+from pipelinebench.tasks import TaskLoadError, discover_tasks, load_task, task_path
 from pipelinebench.workspace import prepare_workspace
 
 app = typer.Typer(
@@ -160,7 +160,10 @@ def leaderboard(
 def new_task(task_id: Annotated[str, typer.Argument(help="New task id.")]) -> None:
     """Scaffold a new benchmark task directory."""
 
-    target = Path("benchmark") / "tasks" / task_id
+    try:
+        target = task_path(task_id, Path("benchmark/tasks"))
+    except TaskLoadError as error:
+        raise typer.BadParameter(str(error)) from error
     if target.exists():
         console.print(f"[red]Task already exists:[/] {target}")
         raise typer.Exit(1)
