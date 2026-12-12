@@ -10,7 +10,7 @@ Eight offline tasks cover ingestion, change data capture, SQL and ML. The three 
 tasks have a second set of inputs for evaluation. A patch can pass the visible
 example and still resurrect a deleted account or leak a future correction into training.
 
-[Terminal walkthrough](docs/demo.md) · [Protocol](docs/architecture.md) · [Historical runs](docs/baselines.md)
+[Terminal walkthrough](docs/demo.md) · [Protocol](docs/architecture.md) · [Agent runs](docs/baselines.md)
 
 ```mermaid
 flowchart LR

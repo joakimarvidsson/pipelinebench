@@ -3,7 +3,19 @@
 Baseline results are example runs for orientation. They are not a formal leaderboard, and they should
 not be treated as a statistically meaningful model comparison.
 
-## Comparison Summary
+## v0.2.0 smoke run · 12 December 2026
+
+A fresh Codex agent received the three new starter workspaces together and was instructed to stay within them. It reported passing the visible tests on the first attempt for each. The harness then evaluated each submitted pipeline with additional cases on Python 3.14.2.
+
+| Task | Checks passed | Evaluation time |
+| --- | ---: | ---: |
+| `late_arriving_cdc` | 3 | 0.215 s |
+| `point_in_time_features` | 3 | 0.218 s |
+| `silent_unit_drift` | 3 | 0.225 s |
+
+All three repairs passed. This covers only the new tasks. The fixtures are publicly accessible and isolation was by instruction. One run cannot establish difficulty or compare agents. Timings measure validation only. Exact model build, agent version, generation time and spend were unavailable.
+
+## v0.1.0 comparison summary
 
 | Baseline | Tool | Model / settings | Tasks passed | Pass rate | Artifact path |
 | --- | --- | --- | ---: | ---: | --- |
