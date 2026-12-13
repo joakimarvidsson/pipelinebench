@@ -1,0 +1,73 @@
+[
+  {
+    "input": {
+      "rows": [
+        {
+          "v": 1,
+          "id": "x",
+          "millis": false
+        }
+      ]
+    },
+    "expected": [
+      [],
+      [
+        [
+          0,
+          "shape"
+        ]
+      ]
+    ]
+  },
+  {
+    "input": {
+      "rows": [
+        {
+          "v": 2,
+          "key": "x",
+          "millis": 1,
+          "micros": 1001
+        }
+      ]
+    },
+    "expected": [
+      [],
+      [
+        [
+          0,
+          "conflict"
+        ]
+      ]
+    ]
+  },
+  {
+    "input": {
+      "rows": [
+        {
+          "v": 1,
+          "id": "A",
+          "key": "B",
+          "millis": 1
+        },
+        {
+          "v": 2,
+          "key": "B",
+          "micros": -1
+        }
+      ]
+    },
+    "expected": [
+      [],
+      [
+        [
+          0,
+          "conflict"
+        ],
+        [
+          1,
+          "shape"
+        ]
+      ]
+    ]
+  }
+]

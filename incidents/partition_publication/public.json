@@ -1,0 +1,45 @@
+[
+  {
+    "input": {
+      "expected": [
+        "a",
+        "b"
+      ],
+      "deliveries": [
+        [
+          "a",
+          2,
+          "X",
+          5
+        ]
+      ]
+    },
+    "expected": null
+  },
+  {
+    "input": {
+      "expected": [
+        "a"
+      ],
+      "deliveries": [
+        [
+          "a",
+          1,
+          "X",
+          0
+        ]
+      ]
+    },
+    "expected": [
+      0,
+      [
+        [
+          "a",
+          1,
+          "X",
+          0
+        ]
+      ]
+    ]
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "input": {
+      "raw": [
+        [
+          "x",
+          2
+        ],
+        [
+          "x",
+          2
+        ]
+      ],
+      "compact": [
+        [
+          "x",
+          2
+        ]
+      ],
+      "published": [
+        [
+          "x",
+          2,
+          4
+        ]
+      ]
+    },
+    "expected": [
+      "compact"
+    ]
+  },
+  {
+    "input": {
+      "raw": [
+        [
+          "a",
+          2
+        ],
+        [
+          "b",
+          1
+        ]
+      ],
+      "compact": [
+        [
+          "a",
+          1
+        ],
+        [
+          "b",
+          2
+        ]
+      ],
+      "published": [
+        [
+          "a",
+          1,
+          1
+        ],
+        [
+          "b",
+          1,
+          2
+        ]
+      ]
+    },
+    "expected": [
+      "compact",
+      "published"
+    ]
+  },
+  {
+    "input": {
+      "raw": [],
+      "compact": [],
+      "published": []
+    },
+    "expected": []
+  }
+]

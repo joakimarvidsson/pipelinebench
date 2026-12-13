@@ -1,0 +1,88 @@
+[
+  {
+    "input": {
+      "aliases": [
+        [
+          "x",
+          "y",
+          0,
+          5
+        ],
+        [
+          "x",
+          "z",
+          5,
+          null
+        ]
+      ],
+      "events": [
+        [
+          "x",
+          5
+        ],
+        [
+          "x",
+          4
+        ]
+      ]
+    },
+    "expected": [
+      "z",
+      "y"
+    ]
+  },
+  {
+    "input": {
+      "aliases": [
+        [
+          "x",
+          "y",
+          1,
+          null
+        ],
+        [
+          "x",
+          "z",
+          1,
+          null
+        ]
+      ],
+      "events": [
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    "expected": [
+      null
+    ]
+  },
+  {
+    "input": {
+      "aliases": [
+        [
+          "x",
+          "y",
+          0,
+          null
+        ],
+        [
+          "y",
+          "x",
+          0,
+          null
+        ]
+      ],
+      "events": [
+        [
+          "x",
+          9
+        ]
+      ]
+    },
+    "expected": [
+      null
+    ]
+  }
+]

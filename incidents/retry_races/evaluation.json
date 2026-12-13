@@ -1,0 +1,92 @@
+[
+  {
+    "input": {
+      "events": [
+        [
+          1,
+          "k",
+          2,
+          "lease",
+          2
+        ],
+        [
+          3,
+          "k",
+          2,
+          "commit",
+          "bad"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "input": {
+      "events": [
+        [
+          1,
+          "a",
+          1,
+          "lease",
+          1
+        ],
+        [
+          3,
+          "a",
+          1,
+          "lease",
+          4
+        ],
+        [
+          4,
+          "a",
+          1,
+          "commit",
+          "x"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "input": {
+      "events": [
+        [
+          3,
+          "z",
+          2,
+          "commit",
+          "second"
+        ],
+        [
+          2,
+          "z",
+          2,
+          "lease",
+          2
+        ],
+        [
+          0,
+          "z",
+          1,
+          "lease",
+          4
+        ],
+        [
+          1,
+          "z",
+          1,
+          "commit",
+          "first"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "z",
+        1,
+        "first"
+      ]
+    ]
+  }
+]

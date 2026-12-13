@@ -1,0 +1,74 @@
+[
+  {
+    "input": {
+      "initial_offset": 0,
+      "changes": [
+        [
+          1380,
+          60
+        ]
+      ],
+      "cutoff": 0,
+      "events": [
+        [
+          1380,
+          4
+        ],
+        [
+          1379,
+          -1
+        ]
+      ]
+    },
+    "expected": [
+      [
+        0,
+        1,
+        -1
+      ],
+      [
+        1,
+        1,
+        4
+      ]
+    ]
+  },
+  {
+    "input": {
+      "initial_offset": 60,
+      "changes": [
+        [
+          1440,
+          0
+        ]
+      ],
+      "cutoff": 0,
+      "events": [
+        [
+          1381,
+          9
+        ],
+        [
+          1441,
+          -9
+        ]
+      ]
+    },
+    "expected": [
+      [
+        1,
+        2,
+        0
+      ]
+    ]
+  },
+  {
+    "input": {
+      "initial_offset": 0,
+      "changes": [],
+      "cutoff": 0,
+      "events": []
+    },
+    "expected": []
+  }
+]

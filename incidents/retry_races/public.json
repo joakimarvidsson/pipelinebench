@@ -1,0 +1,49 @@
+[
+  {
+    "input": {
+      "events": [
+        [
+          1,
+          "a",
+          1,
+          "lease",
+          9
+        ],
+        [
+          3,
+          "a",
+          1,
+          "commit",
+          "old"
+        ],
+        [
+          3,
+          "a",
+          2,
+          "lease",
+          3
+        ],
+        [
+          4,
+          "a",
+          2,
+          "commit",
+          "new"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "a",
+        2,
+        "new"
+      ]
+    ]
+  },
+  {
+    "input": {
+      "events": []
+    },
+    "expected": []
+  }
+]

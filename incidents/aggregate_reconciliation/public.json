@@ -1,0 +1,50 @@
+[
+  {
+    "input": {
+      "raw": [
+        [
+          "a",
+          7
+        ],
+        [
+          "a",
+          -7
+        ]
+      ],
+      "compact": [
+        [
+          "a",
+          -7
+        ],
+        [
+          "a",
+          7
+        ]
+      ],
+      "published": [
+        [
+          "a",
+          2,
+          0
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "input": {
+      "raw": [],
+      "compact": [],
+      "published": [
+        [
+          "a",
+          0,
+          0
+        ]
+      ]
+    },
+    "expected": [
+      "published"
+    ]
+  }
+]

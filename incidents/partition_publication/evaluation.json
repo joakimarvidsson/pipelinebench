@@ -1,0 +1,73 @@
+[
+  {
+    "input": {
+      "expected": [
+        "k"
+      ],
+      "deliveries": [
+        [
+          "k",
+          3,
+          "h",
+          1
+        ],
+        [
+          "k",
+          3,
+          "h",
+          2
+        ]
+      ]
+    },
+    "expected": null
+  },
+  {
+    "input": {
+      "expected": [
+        "z",
+        "a"
+      ],
+      "deliveries": [
+        [
+          "a",
+          2,
+          "y",
+          2
+        ],
+        [
+          "z",
+          1,
+          "x",
+          3
+        ]
+      ]
+    },
+    "expected": [
+      5,
+      [
+        [
+          "z",
+          1,
+          "x",
+          3
+        ],
+        [
+          "a",
+          2,
+          "y",
+          2
+        ]
+      ]
+    ]
+  },
+  {
+    "input": {
+      "expected": [],
+      "deliveries": []
+    },
+    "expected": [
+      0,
+      []
+    ]
+  }
+]
