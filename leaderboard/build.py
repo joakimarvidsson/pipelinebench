@@ -88,9 +88,17 @@ def build():
     for a, b in (("Codex", "Claude"), ("Claude", "Codex")):
         lines.append(f"- {a} alone passed {sum(v[a] and not v[b] for v in pairs.values())} tasks.")
     (OUT / "summary.md").write_text("\n".join(lines) + "\n")
-    (OUT / "index.html").write_text(
-        (HERE / "template.html").read_text().replace("DATA_HERE", raw.replace("<", "\\u003c"))
-    )
+    template = (HERE / "template.html").read_text()
+    source = HERE / "incident-pilot.json"
+    if source.exists():
+        if __package__:
+            from .incidents import build_incidents
+        else:
+            from incidents import build_incidents
+
+        build_incidents(source, OUT / "incidents")
+        template = template.replace("</header>", '<a href="incidents/">Incident study</a></header>')
+    (OUT / "index.html").write_text(template.replace("DATA_HERE", raw.replace("<", "\\u003c")))
 
 
 if __name__ == "__main__":

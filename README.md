@@ -8,6 +8,8 @@
 
 **Two tracks.** [12 multi-file incidents](docs/incidents.md) use a separate host scorer. The original 36 tasks remain available with their historical results.
 
+[36-condition incident study](docs/incident-pilot.md) · [Interactive paired results](https://joakimarvidsson.github.io/pipelinebench/incidents/)
+
 36 tasks across eight categories test whether repairs survive new inputs. Each task ships with a broken pipeline, a plausible incomplete repair, a reference solution and additional checks. A patch can pass the visible example and still resurrect deleted accounts or leak future corrections into training.
 
 [Terminal walkthrough](docs/demo.md) · [Protocol](docs/architecture.md) · [Agent runs](docs/baselines.md)

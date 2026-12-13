@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PipelineBench · Multi-file incident study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1180px;padding:3vw 4vw;background:#f7f8f6;color:#142e35;font:17px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:#00645f;text-underline-offset:.15em}
+header,footer,form{display:flex;gap:1em;flex-wrap:wrap;align-items:center}
+header,footer{border-block:1px solid #a4b6b2;padding:1em 0}
+header b{margin-right:auto}
+h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.05em;line-height:1.1;margin:.85em 0 .3em}
+h2{font-size:1.42rem;letter-spacing:-.02em;margin:1.6em 0 .3em}
+p{max-width:74ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:1rem;margin:2rem 0 1rem}
+article{background:#103b40;color:white;padding:1.35rem;border-radius:10px}
+article h2,article p{margin:0}
+article strong{display:block;font-size:2.55rem;color:#abefda}
+article p{font-size:.92rem;margin-top:1rem}
+label{display:grid;gap:.25em;font-size:.92rem}
+select,button{font:inherit;font-size:1rem;padding:.55em;color:inherit;background:white;border:1px solid #59706c;border-radius:4px;min-height:44px}
+button{cursor:pointer;background:#103b40;color:white}
+form{align-items:flex-end}
+[role=region]{overflow:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.91rem;text-align:left}
+th,td{border-bottom:1px solid #b8c7c4;padding:.7em .55em}
+th[scope=row],td{white-space:nowrap}
+caption{text-align:left;padding:.8em 0;font-weight:bold}
+thead{background:#e1ebe7}
+:focus-visible{outline:3px solid #ac4700;outline-offset:2px}
+details{font-size:.95rem}summary{cursor:pointer;color:#00514e;font-weight:600}
+footer{margin-top:2rem}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<header><b>PipelineBench / 0.4.0</b>
+<a href="https://github.com/joakimarvidsson/pipelinebench/blob/main/docs/incident-pilot.md">Study and limitations</a>
+<a href="../">Earlier tool comparison</a>
+<a href="https://github.com/joakimarvidsson/pipelinebench/blob/v0.4.0/docs/incidents.md">Scoring protocol</a>
+<a href="https://github.com/joakimarvidsson/agentic-data-engineer/blob/1101f3a/reports/incident-exchange.md">Author protocol</a></header>
+<main>
+<h1>Can a second proposal help?</h1>
+<p>Each of twelve incidents provided two editable files. Each condition used a fresh Codex CLI session. The direct workflow received the problem, starter files and examples. The diagnostic workflow also received schema and call-site hints. The retry workflow received those hints and could revise twice if a public example failed.</p>
+<section class="cards" aria-label="Final pass rates across all twelve incidents">{{CARDS}}</section>
+<p>{{RETRY}} <b>{{MISSES}}</b> of 36 first proposals passed the public examples but failed at least one additional check.</p>
+<h2>Paired comparisons</h2>
+<p>Each row compares the same twelve incidents. A win means only the first workflow passed. A loss means only the second passed. Tied incidents contribute zero to the difference. All differences and bounds are in percentage points.</p>
+<div role="region" aria-label="Paired comparison table" tabindex="0">
+<table>
+<caption>First and final pass rates compared within each incident</caption>
+<thead><tr><th scope="col">Workflows</th><th scope="col">Proposal</th><th scope="col">Wins</th><th scope="col">Losses</th><th scope="col">Difference</th><th scope="col">95% interval</th></tr></thead>
+<tbody>{{PAIRS}}</tbody>
+</table>
+</div>
+<details><summary>How to interpret uncertainty</summary>
+<p>Each card uses a Wilson interval for the final pass rate. Each paired interval subtracts simultaneous exact binomial bounds for wins and losses. A Bonferroni adjustment allocates 1.25% error to each of the four tails per comparison. The resulting intervals are conservative and apply separately to each row.</p>
+<p>These calculations assume independent incidents drawn from a common population. This small designed sample may share failure patterns. The intervals illustrate uncertainty. They cannot establish general superiority. The p95 estimate is the largest of twelve observations. The earlier tool comparison used different tasks.</p></details>
+<h2>Explore the 36 runs</h2>
+<p>Filters affect only the detail table. The first three checks describe the initial proposal. Example credit requires both the initial and repeated public check to pass. A final pass requires a single proposal to pass all three stages. A dash means the measurement was unavailable.</p>
+<form hidden id="filters">
+<label>Incident<select name="task"><option value="">All incidents</option>{{OPTIONS}}</select></label>
+<label>Workflow<select name="mode"><option value="">All workflows</option><option value="direct">Direct</option><option value="diagnostic">Diagnostic</option><option value="retry">Retry</option></select></label>
+<label>Result<select name="result"><option value="">All results</option><option value="first">Passed first</option><option value="recovered">Passed after retry</option><option value="failed">Failed</option></select></label>
+<button type="reset">Clear filters</button>
+</form>
+<p role="status" id="count">Showing all 36 runs.</p>
+<div role="region" aria-label="Individual run results" tabindex="0">
+<table>
+<caption>Time in seconds and peak child memory in KiB</caption>
+<thead><tr><th scope="col">Incident</th><th scope="col">Workflow</th><th scope="col">Proposals</th><th scope="col">Examples</th><th scope="col">Extended</th><th scope="col">Independent</th><th scope="col">Final</th><th scope="col">Generation</th><th scope="col">Validation</th><th scope="col">Peak KiB</th><th scope="col">Tokens</th></tr></thead>
+<tbody id="runs">{{DETAIL}}</tbody>
+</table>
+</div>
+</main>
+<footer>Download all 36 runs <a download href="results.json">JSON</a><a download href="results.csv">CSV</a></footer>
+<script>
+const filters = document.getElementById("filters");
+const count = document.getElementById("count");
+function filterRows() {
+  const selected = [...new FormData(filters)];
+  let visible = 0;
+  for (const row of document.getElementById("runs").rows) {
+    row.hidden = selected.some(([key, value]) => value && row.dataset[key] !== value);
+    if (!row.hidden) visible++;
+  }
+  count.textContent = visible ? "Showing " + visible + " of 36 runs." : "No runs match. Clear filters to see all runs.";
+}
+filters.addEventListener("change", filterRows);
+filters.addEventListener("reset", () => requestAnimationFrame(filterRows));
+filters.hidden = false;
+filterRows();
+</script>
+</body>
+</html>
