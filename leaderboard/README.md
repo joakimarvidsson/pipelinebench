@@ -1,6 +1,6 @@
 # Reproduce the matched pilot
 
-From the repository root run `uv run --locked python leaderboard/build.py`. Serve `leaderboard/_site` locally with `python -m http.server -d leaderboard/_site 8000 --bind 127.0.0.1`. The build reads the sanitized pilot file only. It produces a paired Markdown summary and downloadable JSON and CSV alongside the interactive page.
+From the repository root run `uv run --locked python leaderboard/build.py`. Serve `leaderboard/_site` locally with `python -m http.server -d leaderboard/_site 8000 --bind 127.0.0.1`. The original pilot uses only its frozen records. The build produces a paired Markdown summary and downloadable JSON and CSV alongside the interactive page.
 
 ## Submitting additional results
 

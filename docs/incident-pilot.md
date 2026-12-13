@@ -34,3 +34,23 @@ The revision shows how a visible failure can help an author catch a specific bug
 ## Rebuild the report
 
 Run `uv run --locked python leaderboard/build.py` in the repository root. Open `leaderboard/_site/incidents/index.html` or serve the output directory locally. The [earlier v0.3 comparison](pilot.md) uses different cases and tools and remains separate.
+
+## Repeat check on the three incidents in issue 8
+
+After the full panel was sealed and scored, we repeated all three workflows on the three scenarios named in [issue 8](https://github.com/joakimarvidsson/pipelinebench/issues/8). This was a separate check on reproducibility. The nine new sessions reused the original prompt hashes, cases, agent settings, tool restrictions, Docker image and time limit. No starter, rule or expected answer was changed. The order rotated across workflows.
+
+All nine initial proposals passed both the public and full checks, matching the corresponding original outcomes. There were no recorded provider failures, missing submissions or timeouts. No retry was needed. First and final are binary pass indicators. The timing and usage definitions above apply here too.
+
+| Incident | Workflow | Proposals | First | Final | Generation s | Checks s | Peak KiB | Tokens |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| aggregate_reconciliation | diagnostic | 1 | 1 | 1 | 17.4 | 16.07 | 11400 | 23171 |
+| aggregate_reconciliation | direct | 1 | 1 | 1 | 33.61 | 5.59 | 11400 | 23148 |
+| aggregate_reconciliation | retry | 1 | 1 | 1 | 33.7 | 3.9 | 11436 | 23171 |
+| checkpoint_corruption | diagnostic | 1 | 1 | 1 | 44.01 | 12.46 | 11420 | 23088 |
+| checkpoint_corruption | direct | 1 | 1 | 1 | 44.04 | 21.02 | 11400 | 23178 |
+| checkpoint_corruption | retry | 1 | 1 | 1 | 50.28 | 49.94 | 11400 | 23324 |
+| partition_publication | diagnostic | 1 | 1 | 1 | 50.38 | 58.94 | 11400 | 23199 |
+| partition_publication | direct | 1 | 1 | 1 | 31.61 | 74.25 | 11400 | 23148 |
+| partition_publication | retry | 1 | 1 | 1 | 31.96 | 68.2 | 11400 | 23262 |
+
+These observations concern three previously measured incidents. They are excluded from the primary table, paired intervals and leaderboard downloads. They cannot establish general reliability on new tasks. Validation times include the cost of fresh offline containers, so variability here is not a comparison of algorithm speed.
