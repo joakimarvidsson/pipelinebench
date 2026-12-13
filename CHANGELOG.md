@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Add a separate incident track with 12 two-file repairs and 24 partial implementations.
+- Compare outputs outside candidate containers and start each input in fresh storage.
+- Preserve the 36-task suite, its CLI and the historical leaderboard.
+
 ## 0.3.1
 
 - Refuse nonempty or linked workspaces. Match prompt and trial metadata in paired comparisons.

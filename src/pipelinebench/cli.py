@@ -9,7 +9,7 @@ from pydantic import ValidationError
 from rich.console import Console
 from rich.table import Table
 
-from pipelinebench import __version__, study
+from pipelinebench import __version__, incidents, study
 from pipelinebench.isolation import isolated
 from pipelinebench.leaderboard import build_leaderboard, write_leaderboard
 from pipelinebench.runner import evaluate_submission, run_validation, write_results
@@ -26,6 +26,8 @@ app = typer.Typer(
 console = Console()
 for operation in (
     study.doctor,
+    incidents.incident,
+    incidents.incident_controls,
     study.validate_tasks,
     study.evaluate_suite,
     study.report,
