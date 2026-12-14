@@ -98,6 +98,17 @@ def build():
 
         build_incidents(source, OUT / "incidents")
         template = template.replace("</header>", '<a href="incidents/">Incident study</a></header>')
+    source = HERE / "cross-provider.csv"
+    if source.exists():
+        if __package__:
+            from .cross_provider import build_cross_provider
+        else:
+            from cross_provider import build_cross_provider
+
+        build_cross_provider(source, OUT / "cross-provider")
+        template = template.replace(
+            "</header>", '<a href="cross-provider/">Cross-provider study</a></header>'
+        )
     (OUT / "index.html").write_text(template.replace("DATA_HERE", raw.replace("<", "\\u003c")))
 
 

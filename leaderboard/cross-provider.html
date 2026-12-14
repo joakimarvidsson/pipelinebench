@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PipelineBench · Cross-provider study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1180px;padding:3vw 4vw;background:#f7f8f6;color:#142e35;font:17px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:#00645f;text-underline-offset:.15em}
+header,footer,form{display:flex;gap:1em;flex-wrap:wrap;align-items:center}
+header,footer{border-block:1px solid #a4b6b2;padding:1em 0}
+header b{margin-right:auto}
+h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.05em;line-height:1.1;margin:.85em 0 .3em}
+h2{font-size:1.42rem;letter-spacing:-.02em;margin:1.6em 0 .3em}
+p{max-width:74ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:1rem;margin:2rem 0 1rem}
+article{background:#103b40;color:white;padding:1.35rem;border-radius:10px}
+article h2,article p{margin:0}
+article strong{display:block;font-size:2.55rem;color:#abefda}
+article p{font-size:.92rem;margin-top:1rem}
+label{display:grid;gap:.25em;font-size:.92rem}
+select,button{font:inherit;font-size:1rem;padding:.55em;color:inherit;background:white;border:1px solid #59706c;border-radius:4px;min-height:44px}
+button{cursor:pointer;background:#103b40;color:white}
+form{align-items:flex-end}
+[role=region]{overflow:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.91rem;text-align:left}
+th,td{border-bottom:1px solid #b8c7c4;padding:.7em .55em}
+th[scope=row],td{white-space:nowrap}
+caption{text-align:left;padding:.8em 0;font-weight:bold}
+thead{background:#e1ebe7}
+:focus-visible{outline:3px solid #ac4700;outline-offset:2px}
+details{font-size:.95rem}summary{cursor:pointer;color:#00514e;font-weight:600}
+footer{margin-top:2rem}
+[hidden]{display:none}
+.cards article h2{font-size:1.14rem;min-height:3.3rem}
+.cards article strong{font-size:2.15rem}
+form{gap:.75em}label,select{min-width:0;max-width:100%}
+th[scope=row]{background:#f7f8f6;position:sticky;left:0}
+@media(max-width:600px){th[scope=row]{position:static}header b{width:100%}}
+</style>
+</head>
+<body>
+<header><b>PipelineBench / Single-file track</b><a href="../">Earlier pilot</a>
+<a href="https://github.com/joakimarvidsson/pipelinebench/tree/v0.3.0/benchmark/tasks">Frozen tasks</a>
+<a href="results.csv" download>Download 324 rows</a></header>
+<main>
+<h1>How often did the repair hold?</h1>
+<p>Each tool attempted the same 36 tasks three times. A trial is one fresh session with up to three proposals and a ten-minute budget. A failed public example permits a revision. The evaluator introduces additional inputs after submission.</p>
+<section class="cards" aria-label="Outcomes per 108 scheduled trials">{{SUMMARY}}</section>
+<p><b>First pass</b> counts initial proposals passing both public and combined checks. <b>Final pass</b> counts trials with any eligible proposal passing both. <b>Missed by examples</b> counts initial proposals that passed the public examples but failed combined validation. Timeouts without a proposal stay in the denominator.</p>
+<p>Runtime correction · The Docker outage affected {{AFFECTED}} of 324 trials. We excluded {{EXCLUDED}} responses generated after invalid failure notices. Original submissions were rechecked in verified containers. Excluded replies still consumed usage. The cards count only eligible attempts.</p>
+<h2>Paired differences</h2>
+<p>Each comparison uses 36 matched tasks. A win means the first tool passed more of a task’s three repetitions. A loss means it passed fewer. The difference averages the within-task rate differences, in percentage points.</p>
+<div role="region" tabindex="0" aria-label="Paired outcome comparisons">
+<table><caption>First and final outcomes · differences in percentage points</caption>
+<thead><tr><th scope="col">Comparison</th><th scope="col">Stage</th><th scope="col">Wins</th><th scope="col">Losses</th><th scope="col">Ties</th><th scope="col">Difference</th><th scope="col">95% interval</th></tr></thead>
+<tbody>{{PAIRS}}</tbody></table></div>
+<details><summary>Methods and limits</summary>
+<p>For each pair, resample 36 tasks with replacement 10,000 times, keeping all three repetitions of both tools together. The bounds are the sorted 250th and 9,750th mean differences, using seed 42. The intervals describe variation across this selected task set. They do not adjust for multiple comparisons. Identical observed differences can yield a zero-width interval without proving equivalence.</p>
+<p>These are CLI configurations tested at different times. Exact Codex model identity was unavailable. System prompts, context handling and serving conditions can differ. Public examples are discoverable and similar failures may recur across tasks. This comparison cannot establish a universal ranking. The earlier pilot and multi-file study are excluded.</p>
+</details>
+<h2>Explore trial results</h2>
+<p>Filters affect only this table. Each row represents one scheduled trial. A dash means the first proposal was unavailable. Combined checks include extra public and unpublished cases. Excluded responses never count as additional trials.</p>
+<form id="filters" hidden>
+<label>Tool<select name="provider"><option value="">All tools</option>{{PROVIDER}}</select></label>
+<label>Category<select name="category"><option value="">All categories</option>{{CATEGORY}}</select></label>
+<label>Difficulty<select name="difficulty"><option value="">All levels</option>{{DIFFICULTY}}</select></label>
+<label>Task<select name="task"><option value="">All tasks</option>{{TASK}}</select></label>
+<label>Outcome<select name="result"><option value="">All outcomes</option><option value="first">Passed first</option><option value="recovered">Passed on retry</option><option value="failed">Unresolved</option></select></label>
+<label>Examples passed, combined failed<select name="gap"><option value="">Either</option><option value="1">Yes</option><option value="0">No</option></select></label>
+<label>Timeout<select name="timeout"><option value="">Either</option><option value="1">Yes</option><option value="0">No</option></select></label>
+<button type="reset">Clear filters</button>
+</form>
+<p role="status" id="count">Showing all 324 trials.</p>
+<div role="region" tabindex="0" aria-label="Individual trial outcomes">
+<table>
+<caption>All providers · scroll horizontally for detailed outcomes</caption>
+<thead><tr><th scope="col">Task</th><th scope="col">Tool</th><th scope="col">Trial</th><th scope="col">Category</th><th scope="col">Difficulty</th><th scope="col">Proposals</th><th scope="col">First examples</th><th scope="col">First combined</th><th scope="col">Final combined</th><th scope="col">Timeout</th><th scope="col">Excluded</th></tr></thead>
+<tbody id="trials">{{DETAIL}}</tbody></table></div>
+</main>
+<footer><a download href="results.csv">Download the full trial CSV</a><a href="../">Back to the earlier pilot</a></footer>
+<script>
+const filters = document.getElementById("filters");
+const count = document.getElementById("count");
+function filterRows() {
+  const selected = [...new FormData(filters)];
+  let visible = 0;
+  for (const row of document.getElementById("trials").rows) {
+    row.hidden = selected.some(([key, value]) => value && row.dataset[key] !== value);
+    if (!row.hidden) visible++;
+  }
+  count.textContent = visible ? "Showing " + visible + " of 324 trials." : "No trials match. Clear filters to see all trials.";
+}
+filters.addEventListener("change", filterRows);
+filters.addEventListener("reset", () => requestAnimationFrame(filterRows));
+filters.hidden = false;
+filterRows();
+</script>
+</body></html>
