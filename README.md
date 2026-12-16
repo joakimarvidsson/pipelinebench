@@ -6,6 +6,10 @@
 [![Python](https://img.shields.io/badge/python-3.13%20%7C%203.14-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+**[324 repair trials](https://joakimarvidsson.github.io/pipelinebench/cross-provider/)** · [Download the data](leaderboard/cross-provider.csv) · [Study design and findings](docs/cross-provider.md)
+
+Five initial repairs passed the visible examples and failed additional checks. Those failures never triggered feedback, so all five survived the retry policy.
+
 **Two tracks.** [12 multi-file incidents](docs/incidents.md) use a separate host scorer. The original 36 tasks remain available with their historical results.
 
 [Try Night close](investigations/README.md) · A separate development exercise starts with an operator report and a passing preview. Diagnose the fault across four modules.
