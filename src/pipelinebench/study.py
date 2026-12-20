@@ -36,9 +36,9 @@ def validate_tasks():
         ]:
             if not (t.task_dir / item).exists():
                 raise typer.BadParameter(f"{t.id}: missing {item}")
-    if len(set(t.id for t in tasks)) < 36:
-        raise typer.BadParameter("Expected 36 unique tasks")
-    typer.echo("36 task manifests complete")
+    if len(set(t.id for t in tasks)) < 37:
+        raise typer.BadParameter("Expected at least 37 unique tasks")
+    typer.echo(f"{len(tasks)} task manifests complete")
 
 
 def evaluate_suite(submissions: Path, output: Path, agent: str, pack: Path | None = None):

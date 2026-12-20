@@ -11,7 +11,8 @@ from pipelinebench.workspace import prepare_workspace
 
 
 @pytest.mark.parametrize(
-    "name", ["late_arriving_cdc", "point_in_time_features", "silent_unit_drift"]
+    "name",
+    ["inventory_recounts", "late_arriving_cdc", "point_in_time_features", "silent_unit_drift"],
 )
 def test_split(name, tmp_path):
     task = load_task(name)

@@ -5,11 +5,11 @@ from collections import Counter
 from pipelinebench.tasks import discover_tasks
 
 
-def test_v03_distribution():
+def test_task_distribution():
     tasks = discover_tasks()
     assert Counter(task.category for task in tasks) == {
         "ingestion": 5,
-        "cdc": 5,
+        "cdc": 6,
         "sql": 5,
         "quality": 4,
         "ml": 5,
@@ -17,7 +17,7 @@ def test_v03_distribution():
         "performance": 4,
         "contracts": 4,
     }
-    assert Counter(task.difficulty for task in tasks) == {"easy": 8, "medium": 16, "hard": 12}
+    assert Counter(task.difficulty for task in tasks) == {"easy": 8, "medium": 17, "hard": 12}
 
 
 def test_each_task_separates_visible_tests_and_controls():

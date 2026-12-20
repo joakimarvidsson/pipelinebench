@@ -1,0 +1,7 @@
+{
+  "counts": {"West": [8, 20], "East": [8, 3]},
+  "batches": [
+    [["van-7", 1, 10, "West", "East", 4], ["van-7", 1, 10, "West", "East", 4]],
+    [["van-7", 2, 10, "West", "East", 5]]
+  ]
+}

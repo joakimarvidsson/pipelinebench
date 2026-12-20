@@ -17,7 +17,7 @@ def test_discovers_initial_tasks() -> None:
     tasks = discover_tasks()
     task_ids = [task.id for task in tasks]
 
-    assert len(tasks) == 36
+    assert len(tasks) == 37
     assert set(task_ids) >= set(
         {
             "broken_csv_ingestion",
@@ -25,6 +25,7 @@ def test_discovers_initial_tasks() -> None:
             "cdc_dedup_scd1",
             "feature_leakage_timeseries",
             "duckdb_sql_regression",
+            "inventory_recounts",
             "late_arriving_cdc",
             "point_in_time_features",
             "silent_unit_drift",
