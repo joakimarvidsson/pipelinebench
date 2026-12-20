@@ -16,7 +16,7 @@ Five initial repairs passed the visible examples and failed additional checks. T
 
 [36-condition incident study](docs/incident-pilot.md) · [Interactive paired results](https://joakimarvidsson.github.io/pipelinebench/incidents/)
 
-36 tasks across eight categories test whether repairs survive new inputs. Each task ships with a broken pipeline, a plausible incomplete repair, a reference solution and additional checks. A patch can pass the visible example and still resurrect deleted accounts or leak future corrections into training.
+37 tasks across eight categories test whether repairs survive new inputs. Each task ships with a broken pipeline, a plausible incomplete repair, a reference solution and additional checks. A patch can pass the visible example and still resurrect deleted accounts or leak future corrections into training.
 
 [Terminal walkthrough](docs/demo.md) · [Protocol](docs/architecture.md) · [Agent runs](docs/baselines.md)
 
@@ -192,6 +192,7 @@ See [docs/agent-runners.md](docs/agent-runners.md).
 | [`feature_leakage_timeseries`](benchmark/tasks/feature_leakage_timeseries/problem.md) | ml | medium | Time-series feature leakage |
 | [`fenced_writers`](benchmark/tasks/fenced_writers/problem.md) | orchestration | hard | Reject stale writers after lease takeover |
 | [`flatten_shipments`](benchmark/tasks/flatten_shipments/problem.md) | ingestion | medium | Normalize absent and nested shipment items |
+| [`inventory_recounts`](benchmark/tasks/inventory_recounts/problem.md) | cdc | medium | Reconcile transfers across warehouse counts |
 | [`key_collisions`](benchmark/tasks/key_collisions/problem.md) | quality | medium | Quarantine conflicting identity mappings |
 | [`late_arriving_cdc`](benchmark/tasks/late_arriving_cdc/problem.md) | cdc | hard | Replay late changes across checkpoints |
 | [`ledger_reconciliation`](benchmark/tasks/ledger_reconciliation/problem.md) | quality | medium | Balance journal batches per currency |
